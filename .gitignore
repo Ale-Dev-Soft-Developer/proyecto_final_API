@@ -77,3 +77,6 @@ logs/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# ---------- Datos sensibles (credenciales reales) ----------
+auxiliares/privado/
