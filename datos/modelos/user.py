@@ -12,5 +12,5 @@ class User(BaseModel):
         Address,backref='Users',
         on_delete='RESTRICT'
         )
-    phone = 
+    phone = pass
     

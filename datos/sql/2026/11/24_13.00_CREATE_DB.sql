@@ -1,39 +1,36 @@
 CREATE DATABASE proyecto_api;
 USE proyecto_api;
 
--- CREACION DE TABLAS PARA USERS
+-- 1. GEO
 CREATE TABLE geo (
     id INT AUTO_INCREMENT,
     lat DECIMAL(8,6) NOT NULL,
     lng DECIMAL(9,6) NOT NULL,
-
     CONSTRAINT pk_geo PRIMARY KEY (id)
 ) COMMENT = 'Datos de ubicacion, latitud y longitud';
 
-
+-- 2. ADDRESS
 CREATE TABLE address (
     id INT AUTO_INCREMENT,
     street VARCHAR(100) NOT NULL,
     suite VARCHAR(50) NOT NULL,
     city VARCHAR(50) NOT NULL,
     zipcode VARCHAR(20) NOT NULL,
-    geoId INT NOT NULL,
-
+    geoId INT NOT NULL UNIQUE,
     CONSTRAINT pk_address PRIMARY KEY (id),
     CONSTRAINT fk_address_geo FOREIGN KEY (geoId) REFERENCES geo(id)
 ) COMMENT = 'Datos de direccion de Usuario';
 
-
+-- 3. COMPANY
 CREATE TABLE company (
     id INT AUTO_INCREMENT,
     name VARCHAR(255) NOT NULL,
     catchPhrase VARCHAR(255) NOT NULL,
     bs VARCHAR(255) NOT NULL,
-
     CONSTRAINT pk_company PRIMARY KEY (id)
 ) COMMENT = 'Datos de la compania de Usuario';
 
-
+-- 4. USERS
 CREATE TABLE users (
     id INT AUTO_INCREMENT,
     name VARCHAR(50) NOT NULL,
@@ -43,92 +40,58 @@ CREATE TABLE users (
     website VARCHAR(255),
     addressId INT NOT NULL UNIQUE,
     companyId INT NOT NULL UNIQUE,
-
     CONSTRAINT pk_users PRIMARY KEY (id),
     CONSTRAINT fk_users_address FOREIGN KEY (addressId) REFERENCES address(id),
     CONSTRAINT fk_users_company FOREIGN KEY (companyId) REFERENCES company(id)
 ) COMMENT = 'Datos de usuarios de JSONPlaceholder';
 
-
+-- 5. POSTS
 CREATE TABLE posts (
     id INT AUTO_INCREMENT,
-    title VARCHAR(50) NOT NULL,
+    title VARCHAR(255) NOT NULL,
     body TEXT NOT NULL,
     userId INT NOT NULL,
-
     CONSTRAINT pk_posts PRIMARY KEY (id),
-    CONSTRAINT fk_posts_user FOREIGN KEY (userId) REFERENCES users(id)
-) COMMENT = 'Datos de albumes de POST realizados por un usuario';
+    CONSTRAINT fk_posts_users FOREIGN KEY (userId) REFERENCES users(id)
+) COMMENT = 'Posts realizados por un usuario';
 
-
+-- 6. COMMENTS
 CREATE TABLE comments (
     id INT AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(255) NOT NULL,
     email VARCHAR(100) NOT NULL,
     body TEXT NOT NULL,
     postId INT NOT NULL,
-
     CONSTRAINT pk_comments PRIMARY KEY (id),
-    CONSTRAINT fk_commments_post FOREIGN KEY (postId) REFERENCES posts(id)
-) COMMENT = 'Datos de comentarios';
+    CONSTRAINT fk_comments_posts FOREIGN KEY (postId) REFERENCES posts(id)
+) COMMENT = 'Comentarios de un post';
 
-
--- DATOS DE LA TABLA TODOS
+-- 7. TODOS
 CREATE TABLE todos (
-  id INT AUTO_INCREMENT,
-  title VARCHAR(250) NOT NULL,
-  completed BOOLEAN
-  userId INT NOT NULL UNIQUE,
+    id INT AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    completed BOOLEAN NOT NULL DEFAULT FALSE,
+    userId INT NOT NULL,
+    CONSTRAINT pk_todos PRIMARY KEY (id),
+    CONSTRAINT fk_todos_users FOREIGN KEY (userId) REFERENCES users(id)
+) COMMENT = 'Tareas de un usuario';
 
-  CONSTRAINT pk_todos PRIMARY KEY(id),
-  CONSTRAINT fk_todos_users FOREIGN KEY (userId) REFERENCES users(id)
-) COMMENT = 'Datos de la Tabla TO DOS';
-
-
+-- 8. ALBUMS
 CREATE TABLE albums (
     id INT AUTO_INCREMENT,
-    title VARCHAR(50) NOT NULL,
+    title VARCHAR(255) NOT NULL,
     userId INT NOT NULL,
-
     CONSTRAINT pk_albums PRIMARY KEY (id),
     CONSTRAINT fk_albums_users FOREIGN KEY (userId) REFERENCES users(id)
-) COMMENT = 'Datos de albumes de fotos (PHOTOS)';
+) COMMENT = 'Albumes de fotos de un usuario';
 
-
+-- 9. PHOTOS
 CREATE TABLE photos (
     id INT AUTO_INCREMENT,
-    title VARCHAR(250) NOT NULL,
+    title VARCHAR(255) NOT NULL,
     url VARCHAR(2083) NOT NULL,
     thumbnailUrl VARCHAR(2083) NOT NULL,
     albumId INT NOT NULL,
-
-    CONSTRAINT pk_photos PRIMARY KEY(id),
-    CONSTRAINT fk_photos_album FOREIGN KEY(albumId) REFERENCES album(id)
-) COMMENT = 'Tabla de Fotos con referencia a Albumes';
-
-
-
-
--- Hacer en base a JsonPlaceHolders
-{
-    "id": 1,
-    "name": "Leanne Graham",
-    "username": "Bret",
-    "email": "Sincere@april.biz",
-    "address": {
-      "street": "Kulas Light",
-      "suite": "Apt. 556",
-      "city": "Gwenborough",
-      "zipcode": "92998-3874",
-      "geo": {
-        "lat": "-37.3159",
-        "lng": "81.1496"
-      }
-    },
-    "phone": "1-770-736-8031 x56442",
-    "website": "hildegard.org",
-    "company": {
-      "name": "Romaguera-Crona",
-      "catchPhrase": "Multi-layered client-server neural-net",
-      "bs": "harness real-time e-markets"
-    }
+    CONSTRAINT pk_photos PRIMARY KEY (id),
+    CONSTRAINT fk_photos_albums FOREIGN KEY (albumId) REFERENCES albums(id)
+) COMMENT = 'Fotos con referencia a Albumes';
