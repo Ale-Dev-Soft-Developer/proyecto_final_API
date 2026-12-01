@@ -14,3 +14,6 @@ class Album(BaseModel):
         column_name='userId',
         on_delete='RESTRICT'
     )
+    
+    class Meta:
+        table_name = 'albums'
