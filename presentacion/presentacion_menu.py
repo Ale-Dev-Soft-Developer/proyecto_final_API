@@ -12,48 +12,48 @@ from presentacion import (presentacion_posts as posts,
 # Opciones de cada recurso: (texto que se muestra, función que se ejecuta)
 OPCIONES = {
     'posts': [
-        ('Listar publicaciones', posts.obtener_posts),
-        ('Buscar publicación por ID', posts.obtener_post_por_id),
-        ('Crear publicación', posts.crear_post),
-        ('Actualizar publicación', posts.actualizar_post),
-        ('Eliminar publicación', posts.eliminar_post),
+        ('Consultar todos los posts', posts.obtener_posts),
+        ('Consultar post por ID', posts.obtener_post_por_id),
+        ('Crear post', posts.crear_post),
+        ('Actualizar post', posts.actualizar_post),
+        ('Eliminar post', posts.eliminar_post),
     ],
     'comments': [
-        ('Listar comentarios', comments.obtener_comments),
-        ('Buscar comentario por ID', comments.obtener_comment_por_id),
-        ('Crear comentario', comments.crear_comment),
-        ('Actualizar comentario', comments.actualizar_comment),
-        ('Eliminar comentario', comments.eliminar_comment),
+        ('Consultar todos los comments', comments.obtener_comments),
+        ('Consultar comment por ID', comments.obtener_comment_por_id),
+        ('Crear comment', comments.crear_comment),
+        ('Actualizar comment', comments.actualizar_comment),
+        ('Eliminar comment', comments.eliminar_comment),
     ],
     'albums': [
-        ('Listar álbumes', albums.obtener_albums),
-        ('Buscar álbum por ID', albums.obtener_album_por_id),
-        ('Crear álbum', albums.crear_album),
-        ('Actualizar álbum', albums.actualizar_album),
-        ('Eliminar álbum', albums.eliminar_album),
+        ('Consultar todos los albums', albums.obtener_albums),
+        ('Consultar album por ID', albums.obtener_album_por_id),
+        ('Crear album', albums.crear_album),
+        ('Actualizar album', albums.actualizar_album),
+        ('Eliminar album', albums.eliminar_album),
     ],
     'photos': [
-        ('Listar fotos de un álbum', photos.obtener_photos_por_album),
-        ('Listar todas las fotos (5000)', photos.obtener_photos),
-        ('Buscar foto por ID', photos.obtener_photo_por_id),
-        ('Crear foto', photos.crear_photo),
-        ('Actualizar foto', photos.actualizar_photo),
-        ('Eliminar foto', photos.eliminar_photo),
+        ('Consultar todos los photos (5000)', photos.obtener_photos),
+        ('Consultar photo por ID', photos.obtener_photo_por_id),
+        ('Crear photo', photos.crear_photo),
+        ('Actualizar photo', photos.actualizar_photo),
+        ('Eliminar photo', photos.eliminar_photo),
+        ('Consultar photos de un album', photos.obtener_photos_por_album),
     ],
     'todos': [
-        ('Listar tareas', todos.obtener_todos),
-        ('Listar tareas de un usuario', todos.obtener_todos_por_usuario),
-        ('Buscar tarea por ID', todos.obtener_todo_por_id),
-        ('Crear tarea', todos.crear_todo),
-        ('Actualizar tarea', todos.actualizar_todo),
-        ('Eliminar tarea', todos.eliminar_todo),
+        ('Consultar todos los todos', todos.obtener_todos),
+        ('Consultar todo por ID', todos.obtener_todo_por_id),
+        ('Crear todo', todos.crear_todo),
+        ('Actualizar todo', todos.actualizar_todo),
+        ('Eliminar todo', todos.eliminar_todo),
+        ('Consultar todos de un usuario', todos.obtener_todos_por_usuario),
     ],
     'users': [
-        ('Listar usuarios', users.obtener_users),
-        ('Buscar usuario por ID', users.obtener_user_por_id),
-        ('Crear usuario', users.crear_user),
-        ('Actualizar usuario', users.actualizar_user),
-        ('Eliminar usuario', users.eliminar_user),
+        ('Consultar todos los users', users.obtener_users),
+        ('Consultar user por ID', users.obtener_user_por_id),
+        ('Crear user', users.crear_user),
+        ('Actualizar user', users.actualizar_user),
+        ('Eliminar user', users.eliminar_user),
     ],
 }
 
@@ -73,7 +73,7 @@ def menu_recurso(recurso):
         _mostrar_titulo(f'MENÚ {recurso.upper()}')
         for numero, (texto, _) in enumerate(opciones, start=1):
             print(f'{numero}. {texto}')
-        print('0. Volver al menú principal')
+        print('0. Regresar al menú principal')
 
         eleccion = input('Seleccione una opción: ').strip()
         if eleccion == '0':

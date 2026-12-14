@@ -18,5 +18,5 @@ def mostrar_resultado(respuesta, mensaje_exito, mensaje_error, mensaje_info=None
             print(mensaje_info.format(respuesta.json()))
         return True
 
-    print(mensaje_error)
+    print(f'{mensaje_error} (código HTTP {respuesta.status_code})')
     return False
