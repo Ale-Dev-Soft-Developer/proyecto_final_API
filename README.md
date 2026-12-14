@@ -21,7 +21,8 @@ Diseñar e implementar una API que permita realizar operaciones **CRUD** (Create
 | ORM | [Peewee](https://docs.peewee-orm.com/) |
 | Driver MySQL | PyMySQL |
 | Variables de entorno | python-decouple |
-| Framework web (endpoints) | _Por definir_ |
+| Cliente HTTP | requests |
+| Tablas en consola | prettytable |
 | Formato de datos | JSON |
 | Control de versiones | Git / GitHub |
 
@@ -33,8 +34,8 @@ El proyecto está organizado en **capas**, separando responsabilidades:
 
 | Capa | Carpeta | Responsabilidad |
 |---|---|---|
-| Presentación | `presentacion/` | Endpoints: reciben los requests y devuelven los responses en JSON |
-| Negocio | `negocio/` | Reglas y validaciones (por ejemplo, que no se repita un `username`) |
+| Presentación | `presentacion/` | Menús, ingreso de datos y tablas en consola |
+| Negocio | `negocio/` | Peticiones HTTP a JSONPlaceholder (CRUD por recurso) |
 | Datos | `datos/` | Conexión a MySQL, modelos ORM y scripts SQL |
 | Auxiliares | `auxiliares/` | Utilidades de apoyo |
 
@@ -176,9 +177,28 @@ Cada modelo indica su tabla con `class Meta: table_name = '...'` y sus llaves fo
 
 ---
 
-## ⚙️ Instalación (macOS)
+## 🖥️ Aplicación de consola
 
-**Requisitos:** Python 3 y MySQL instalados.
+La aplicación es un cliente de consola que consume la API de JSONPlaceholder con `requests` y muestra los resultados en tablas con `prettytable`.
+
+Organización por capas:
+
+| Capa | Archivos | Responsabilidad |
+|---|---|---|
+| Presentación | `presentacion/presentacion_*.py` | Menús, pedir datos al usuario y mostrar tablas |
+| Negocio | `negocio/negocio_*.py` | Peticiones HTTP (GET, POST, PUT, DELETE) a JSONPlaceholder |
+| Auxiliares | `auxiliares/` | URLs, mensajes, validación de entradas y manejo de respuestas |
+| Datos | `datos/` | Modelos Peewee y scripts SQL de la base `proyecto_api` |
+
+Cada recurso (`posts`, `comments`, `albums`, `photos`, `todos`, `users`) tiene su CRUD completo: listar, buscar por ID, crear, actualizar y eliminar. Además, `photos` permite listar las fotos de un álbum y `todos` las tareas de un usuario.
+
+> JSONPlaceholder simula las operaciones de crear, actualizar y eliminar: responde como si funcionaran, pero no guarda los cambios.
+
+---
+
+## ⚙️ Instalación y uso (macOS)
+
+**Requisitos:** Python 3 y conexión a internet.
 
 1. **Clonar el repositorio:**
    ```bash
@@ -197,43 +217,32 @@ Cada modelo indica su tabla con `class Meta: table_name = '...'` y sus llaves fo
    pip install -r requirements.txt
    ```
 
-4. **Crear la base de datos y el usuario** en MySQL (como `root`):
-   - Ejecutar `datos/sql/2026/11/24_13.00_CREATE_DB.sql`.
-   - Ejecutar `datos/sql/2026/11/2026.11.30_CREATE_USER.sql`, reemplazando `TU_PASSWORD` por una contraseña.
-
-5. **Configurar el archivo `.env`** en la raíz del proyecto:
-   ```
-   host=localhost
-   port=3306
-   user=proyecto_api
-   password=TU_PASSWORD
-   db=proyecto_api
-   ```
-
-6. **Probar la conexión:**
+4. **Ejecutar la aplicación:**
    ```bash
    python main.py
    ```
-   Si todo está bien, se muestra `Conexión OK` y la cantidad de usuarios en la base.
+
+5. **Navegar por los menús:** elegir un recurso en el menú principal y luego la operación. Con `0` se vuelve atrás o se sale.
+
+### Base de datos (opcional)
+
+La carpeta `datos/` contiene el modelo de la base `proyecto_api` en MySQL y sus modelos Peewee. Para crearla:
+
+- Ejecutar `datos/sql/2026/11/24_13.00_CREATE_DB.sql`.
+- Ejecutar `datos/sql/2026/11/2026.11.30_CREATE_USER.sql`, reemplazando `TU_PASSWORD`.
+- Completar el `.env` con `host`, `port`, `user`, `password` y `db`.
 
 ---
 
 ## 🗺️ Estado del proyecto
 
-- [x] Repositorio y `.gitignore`
-- [x] Definir lenguaje (Python) y ORM (Peewee)
-- [x] Script SQL con las 9 tablas
-- [x] Usuario MySQL del proyecto con permisos sobre la base
-- [x] Conexión a la base de datos con variables de entorno
-- [x] Modelos Peewee de las 9 tablas
-- [x] Entorno virtual y `requirements.txt`
-- [ ] Cargar los datos de JSONPlaceholder en la base
-- [ ] Repositorios (capa de datos)
-- [ ] Lógica de negocio y validaciones
-- [ ] Definir framework web
-- [ ] Endpoints CRUD por recurso
-- [ ] Manejo de errores y códigos de estado
-- [ ] Pruebas de los endpoints
+- [x] Repositorio, `.gitignore` y entorno virtual
+- [x] Script SQL y modelos Peewee de las 9 tablas
+- [x] Capa de negocio: CRUD de los 6 recursos
+- [x] Capa de presentación: tablas y formularios por recurso
+- [x] Menú principal y submenús
+- [x] Validación de entradas (IDs en rango, campos obligatorios, sí/no)
+- [x] Manejo de errores de la API y de conexión
 
 ---
 

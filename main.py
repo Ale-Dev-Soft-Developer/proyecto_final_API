@@ -1,7 +1,10 @@
-from datos.modelos.models import database
-from datos.modelos.user import User
+"""Punto de entrada de la aplicación cliente de JSONPlaceholder."""
 
-database.connect()
-print("Conexión OK")
-print("Usuarios en la base:", User.select().count())
-database.close()
+from presentacion.presentacion_menu import menu_principal
+
+
+if __name__ == '__main__':
+    try:
+        menu_principal()
+    except KeyboardInterrupt:
+        print('\nPrograma finalizado por el usuario.')
