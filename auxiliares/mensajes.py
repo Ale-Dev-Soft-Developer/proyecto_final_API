@@ -28,3 +28,28 @@ no_se_pudo_eliminar_publicacion = 'No se pudo eliminar la publicación.'
 
 #====== MENSAJES GENERALES DE POST ========#
 info_publicacion = 'Info de la publicación: {}'
+
+
+#====== MENSAJES DE GET COMMENTS========#
+api_no_devolvio_comentarios = 'La API no devolvió comentarios.'
+no_se_obtuvieron_comentarios = 'No se pudieron obtener los comentarios.'
+
+#====== MENSAJES DE GET COMMMENTS BY ID ========#
+# {} se reemplaza por el ID del comentario con .format(comment_id)
+api_no_devuelve_comentario = 'La API no devolvió el comentario {}.'
+api_no_pudo_obtener_comentario = 'No se pudo obtener el comentario {}.'
+
+#====== MENSAJES DE CREAR COMENTARIO ========#
+comentario_creado = 'Comentario creado con éxito:'
+no_se_pudo_crear_comentario = 'No se pudo crear el comentario.'
+
+#====== MENSAJES GENERALES DE COMENTARIOS ========#
+info_comentario = 'Info del Comentario: {}'
+
+#====== MENSAJES DE ACTUALIZAR COMENTARIO ========#
+comentario_actualizado = 'Comentario actualizado con éxito:'
+no_se_pudo_actualizar_comentario = 'No se pudo actualizar el Comentario.'
+
+#====== MENSAJES DE ELIMINAR COMENTARIO ========#
+comentario_eliminado = 'Comentario {} eliminado con éxito.'
+no_se_pudo_eliminar_comentario = 'No se pudo eliminar el Comentario.'
