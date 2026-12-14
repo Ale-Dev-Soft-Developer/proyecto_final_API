@@ -75,3 +75,34 @@ no_se_pudo_actualizar_album = 'No se pudo actualizar el album.'
 #====== MENSAJES DE ELIMINAR COMENTARIO ========#
 album_eliminado = 'Album {} eliminado con éxito.'
 no_se_pudo_eliminar_album = 'No se pudo eliminar el Album.'
+
+
+
+#====== MENSAJES DE GET PHOTOS ========#
+api_no_devolvio_fotos = 'La API no devolvió fotos.'
+no_se_obtuvieron_fotos = 'No se pudieron obtener las fotos.'
+
+#====== MENSAJES DE GET PHOTOS POR ALBUM ========#
+# {} se reemplaza por el ID del álbum con .format(album_id)
+api_no_devolvio_fotos_album = 'La API no devolvió fotos para el album {}.'
+no_se_obtuvieron_fotos_album = 'No se pudieron obtener las fotos del album {}.'
+
+#====== MENSAJES DE GET PHOTO BY ID ========#
+# {} se reemplaza por el ID de la foto con .format(photo_id)
+api_no_devuelve_foto = 'La API no devolvió la foto {}.'
+api_no_pudo_obtener_foto = 'No se pudo obtener la foto {}.'
+
+#====== MENSAJES DE CREAR PHOTO ========#
+foto_creada = 'Foto creada con éxito:'
+no_se_pudo_crear_foto = 'No se pudo crear la foto.'
+
+#====== MENSAJES GENERALES DE PHOTOS ========#
+info_foto = 'Info de la foto: {}'
+
+#====== MENSAJES DE ACTUALIZAR PHOTO ========#
+foto_actualizada = 'Foto actualizada con éxito:'
+no_se_pudo_actualizar_foto = 'No se pudo actualizar la foto.'
+
+#====== MENSAJES DE ELIMINAR PHOTO ========#
+foto_eliminada = 'Foto {} eliminada con éxito.'
+no_se_pudo_eliminar_foto = 'No se pudo eliminar la foto.'
