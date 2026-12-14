@@ -3,7 +3,7 @@
 import requests
 from prettytable import PrettyTable
 from auxiliares.urls import photos_url
-from auxiliares.respuestas import respuesta_exitosa, mostrar_resultado
+from auxiliares.respuestas import (respuesta_exitosa, mostrar_resultado)
 from auxiliares.mensajes import (api_no_devolvio_fotos,
                                  no_se_obtuvieron_fotos,
                                  api_no_devolvio_fotos_album,
@@ -101,13 +101,13 @@ def post_photo(album_id, title, url, thumbnail_url):
 
 def update_photo(photo_id, album_id, title, url, thumbnail_url):
     """Actualiza los datos de una foto existente."""
-    foto = {
+    foto_put = {
         'albumId': album_id,
         'title': title,
         'url': url,
         'thumbnailUrl': thumbnail_url
     }
-    respuesta = requests.put(f'{photos_url}/{photo_id}', json=foto)
+    respuesta = requests.put(f'{photos_url}/{photo_id}', json=foto_put)
 
     mostrar_resultado(respuesta,
                       foto_actualizada,

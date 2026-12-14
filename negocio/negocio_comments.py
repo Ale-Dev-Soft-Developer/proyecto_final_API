@@ -76,13 +76,13 @@ def post_comments(post_id, name, email, body):
 
 def update_comment(comment_id, post_id, name, email, body):
     """Actualiza los datos de un comentario existente."""
-    comentario = {
+    comentario_put = {
         'postId': post_id,
         'name': name,
         'email': email,
         'body': body
     }
-    respuesta = requests.put(f'{comments_url}/{comment_id}', json=comentario)
+    respuesta = requests.put(f'{comments_url}/{comment_id}', json=comentario_put)
 
     mostrar_resultado(respuesta,
                       comentario_actualizado,

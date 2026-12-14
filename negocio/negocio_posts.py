@@ -1,5 +1,4 @@
 """Operaciones de negocio para el recurso posts de JSONPlaceholder."""
-
 import requests
 from prettytable import PrettyTable
 from auxiliares.mensajes import (api_no_devolvio_publicaciones,
@@ -74,12 +73,12 @@ def post_posts(userId, title, body):
 
 def update_post(post_id, user_id, title, body):
     """Actualiza los datos de una publicación existente."""
-    post = {
+    post_put = {
         'userId':user_id,
         'title':title,
         'body':body
     }
-    respuesta = requests.put(f'{posts_url}/{post_id}', json=post)
+    respuesta = requests.put(f'{posts_url}/{post_id}', json=post_put)
 
     mostrar_resultado(respuesta,
                       publicacion_actualizada,

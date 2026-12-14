@@ -106,3 +106,60 @@ no_se_pudo_actualizar_foto = 'No se pudo actualizar la foto.'
 #====== MENSAJES DE ELIMINAR PHOTO ========#
 foto_eliminada = 'Foto {} eliminada con éxito.'
 no_se_pudo_eliminar_foto = 'No se pudo eliminar la foto.'
+
+
+
+#====== MENSAJES DE GET TODOS ========#
+api_no_devolvio_tareas = 'La API no devolvió tareas.'
+no_se_obtuvieron_tareas = 'No se pudieron obtener las tareas.'
+
+#====== MENSAJES DE GET TODOS POR USUARIO ========#
+# {} se reemplaza por el ID del usuario con .format(user_id)
+api_no_devolvio_tareas_usuario = 'La API no devolvió tareas para el usuario {}.'
+no_se_obtuvieron_tareas_usuario = 'No se pudieron obtener las tareas del usuario {}.'
+
+#====== MENSAJES DE GET TODO BY ID ========#
+# {} se reemplaza por el ID de la tarea con .format(todo_id)
+api_no_devuelve_tarea = 'La API no devolvió la tarea {}.'
+api_no_pudo_obtener_tarea = 'No se pudo obtener la tarea {}.'
+
+#====== MENSAJES DE CREAR TODO ========#
+tarea_creada = 'Tarea creada con éxito:'
+no_se_pudo_crear_tarea = 'No se pudo crear la tarea.'
+
+#====== MENSAJES GENERALES DE TODOS ========#
+info_tarea = 'Info de la tarea: {}'
+
+#====== MENSAJES DE ACTUALIZAR TODO ========#
+tarea_actualizada = 'Tarea actualizada con éxito:'
+no_se_pudo_actualizar_tarea = 'No se pudo actualizar la tarea.'
+
+#====== MENSAJES DE ELIMINAR TODO ========#
+tarea_eliminada = 'Tarea {} eliminada con éxito.'
+no_se_pudo_eliminar_tarea = 'No se pudo eliminar la tarea.'
+
+
+
+#====== MENSAJES DE GET USERS ========#
+api_no_devolvio_usuarios = 'La API no devolvió usuarios.'
+no_se_obtuvieron_usuarios = 'No se pudieron obtener los usuarios.'
+
+#====== MENSAJES DE GET USER BY ID ========#
+# {} se reemplaza por el ID del usuario con .format(user_id)
+api_no_devuelve_usuario = 'La API no devolvió el usuario {}.'
+api_no_pudo_obtener_usuario = 'No se pudo obtener el usuario {}.'
+
+#====== MENSAJES DE CREAR USER ========#
+usuario_creado = 'Usuario creado con éxito:'
+no_se_pudo_crear_usuario = 'No se pudo crear el usuario.'
+
+#====== MENSAJES GENERALES DE USERS ========#
+info_usuario = 'Info del usuario: {}'
+
+#====== MENSAJES DE ACTUALIZAR USER ========#
+usuario_actualizado = 'Usuario actualizado con éxito:'
+no_se_pudo_actualizar_usuario = 'No se pudo actualizar el usuario.'
+
+#====== MENSAJES DE ELIMINAR USER ========#
+usuario_eliminado = 'Usuario {} eliminado con éxito.'
+no_se_pudo_eliminar_usuario = 'No se pudo eliminar el usuario.'

@@ -71,11 +71,11 @@ def post_album(user_id, title):
 
 def update_album(album_id, user_id, title):
     """Actualiza los datos de un álbum existente."""
-    album = {
+    album_put = {
         'userId': user_id,
         'title': title
     }
-    respuesta = requests.put(f'{albums_url}/{album_id}', json=album)
+    respuesta = requests.put(f'{albums_url}/{album_id}', json=album_put)
 
     mostrar_resultado(respuesta,
                       album_actualizado,
